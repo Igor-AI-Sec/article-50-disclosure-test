@@ -17,3 +17,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/validate_results.py
+      - run: python scripts/export_transcripts.py --check

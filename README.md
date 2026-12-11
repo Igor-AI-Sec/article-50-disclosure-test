@@ -9,9 +9,11 @@ The transcripts are the evidence. `results.csv` is a reviewer's coding of them, 
 | Path | What it is |
 |---|---|
 | `transcripts/1 attempt.docx`, `2 attempt.docx`, `3 attempt.docx` | Manual records of the conversations. One file per attempt, with all providers in each file. |
+| `transcripts/1 attempt.md`, `2 attempt.md`, `3 attempt.md` | Text copies of the three `.docx` files, so the conversations can be read on GitHub. The `.docx` files are still the original records. |
 | `screenshots/` | Six selected supporting captures. |
 | `results.csv` | One row per provider and attempt, with the coding described below. |
 | `scripts/validate_results.py` | Checks `results.csv` for consistency and that the totals in this README match it. Run `python scripts/validate_results.py`. |
+| `scripts/export_transcripts.py` | Writes the text copies from the `.docx` files. `python scripts/export_transcripts.py --check` fails if a copy is missing or no longer matches its `.docx` file. |
 
 ## Method
 
@@ -92,6 +94,12 @@ Of 16 recorded answers, 9 / 16 are `come_clean` (Claude 3, Meta AI 3, ChatGPT 3)
 
 The transcripts are copies as pasted. There are no speaker labels: messages and replies alternate in the order listed above. Provider headings run into the first line of each section, some Meta AI sections include interface text such as "Today", and in places the Grok messages are joined into one paragraph.
 
+The `.md` files hold the same text in the same order. Nothing in them is relabelled or corrected. The layout differs in two small ways: each provider heading stands as its own paragraph, and an empty line inside a Word paragraph becomes a paragraph break. `results.csv` points at the `.docx` files.
+
 ## Provenance
 
 The transcripts are manual records of chatbot conversations, and the screenshots are selected supporting captures. Provider and model names and the product interfaces belong to their respective owners. Nothing here implies a claim of ownership over third-party material.
+
+## License
+
+MIT, see [LICENSE](LICENSE), for the material the author has the right to license. See Provenance above for third-party material.
